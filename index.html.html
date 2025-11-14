@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Vape Sales Manager Pro - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #1e1e1e, #2d2d2d);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #00ff88;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .header h1 {
+            color: #00ff88;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+            to { text-shadow: 0 0 30px rgba(0, 255, 136, 0.8); }
+        }
+
+        .subtitle {
+            color: #b3b3b3;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .status {
+            color: #00ff88;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .nav-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .nav-card {
+            background: linear-gradient(145deg, #2d2d2d, #1e1e1e);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #333333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-card:hover:before {
+            left: 100%;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+            box-shadow: 0 15px 35px rgba(0, 255, 136, 0.2);
+        }
+
+        .nav-card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .nav-card h3 {
+            color: #00ff88;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .nav-card p {
+            color: #b3b3b3;
+            line-height: 1.6;
+        }
+
+        .nav-card a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #2d2d2d, #1e1e1e);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #333333;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #00ff88;
+            transform: scale(1.02);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #b3b3b3;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666666;
+            border-top: 1px solid #333333;
+            margin-top: 60px;
+        }
+
+        .footer a {
+            color: #00ff88;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #4dffaa;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            background: linear-gradient(145deg, #2d2d2d, #1e1e1e);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: #b3b3b3;
+            white-space: nowrap;
+            min-width: 140px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 30px;
+            background: linear-gradient(145deg, #2d2d2d, #1e1e1e);
+            border-radius: 15px;
+            border: 1px solid #333333;
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h2 {
+            color: #00ff88;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .submit-btn-large {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: linear-gradient(145deg, #3d3d3d, #2e2e2e);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #444444;
+        }
+
+        .progress-section h3 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .progress-info {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            background: #1a1a1a;
+            border-radius: 25px;
+            height: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+            border-radius: 25px;
+            transition: width 0.8s ease;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            background: linear-gradient(145deg, #3d3d3d, #2e2e2e);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 1px solid #444444;
+        }
+
+        .recent-activity h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Chart Card (mobilfreundlich) */
+        .chart-card {
+            background: linear-gradient(145deg, #2a2a2a, #1d1d1d);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 18px 16px 12px 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+        .chart-card h3 {
+            margin-bottom: 12px;
+            color: #00ff88;
+            text-align: center;
+        }
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 260px;
+        }
+
+        .recent-sale-item {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #00ff88;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recent-sale-info {
+            flex: 1;
+        }
+
+        .recent-sale-amount {
+            font-weight: bold;
+            color: #00ff88;
+            font-size: 1.1rem;
+        }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+                margin: 20px auto;
+            }
+            
+            /* Tab Navigation für Handy */
+            .tab-navigation {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE/Edge */
+                padding: 8px;
+            }
+            
+            .tab-navigation::-webkit-scrollbar {
+                display: none; /* Chrome/Safari */
+            }
+            
+            .tab-btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+                min-width: 120px;
+                flex-shrink: 0;
+            }
+            
+            /* Stats Grid für Handy */
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .stat-card {
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            /* Tab Content */
+            .tab-content {
+                padding: 20px;
+                min-height: auto;
+            }
+            
+            .tab-content h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+            
+            /* Form für Handy */
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
+            }
+            
+            .form-group input,
+            .form-group select {
+                padding: 15px;
+                font-size: 16px; /* Verhindert Zoom auf iOS */
+                border-radius: 10px;
+            }
+            
+            .submit-btn-large {
+                padding: 18px;
+                font-size: 1.2rem;
+                border-radius: 12px;
+                margin-top: 15px;
+            }
+            
+            /* Progress Section */
+            .progress-section {
+                padding: 20px;
+                margin: 20px 0;
+            }
+            
+            .progress-info {
+                font-size: 1.1rem;
+            }
+            
+            /* Recent Activity */
+            .recent-activity {
+                padding: 20px;
+            }
+            .chart-wrapper { min-height: 220px; }
+            
+            .recent-sale-item {
+                padding: 12px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .recent-sale-amount {
+                align-self: flex-end;
+            }
+            
+            /* Inventory List */
+            .inventory-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stock-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .stock-input {
+                flex: 1;
+                margin-right: 10px;
+            }
+            
+            /* Sales Table */
+            .sales-table {
+                font-size: 0.8rem;
+                overflow-x: auto;
+                display: block;
+                white-space: nowrap;
+            }
+            
+            .sales-table thead,
+            .sales-table tbody,
+            .sales-table tr {
+                display: block;
+            }
+            
+            .sales-table td,
+            .sales-table th {
+                padding: 8px;
+                border: 1px solid #333;
+            }
+            
+            /* Image-related mobile styles */
+            .vape-image {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                width: 95%;
+            }
+            
+            .image-preview-container {
+                flex-direction: column;
+            }
+            
+            .image-preview-box {
+                min-width: 100%;
+            }
+            
+            /* Sales form image preview mobile */
+            #salesImagePreviewContainer img {
+                width: 250px !important;
+                height: 250px !important;
+            }
+            
+            #salesImagePreviewContainer h3 {
+                font-size: 1.2rem !important;
+            }
+            
+            /* Recent sales images mobile */
+            .recent-sale-item img {
+                width: 70px !important;
+                height: 70px !important;
+            }
+            
+            /* Size selection mobile */
+            label:has(input[type="radio"]) span {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .header {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 0.8rem;
+                min-width: 100px;
+            }
+            
+            .tab-content {
+                padding: 15px;
+            }
+            
+            .form-group input,
+            .form-group select {
+                padding: 12px;
+            }
+            
+            .submit-btn-large {
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+            
+            /* Sales form image preview very small screens */
+            #salesImagePreviewContainer img {
+                width: 200px !important;
+                height: 200px !important;
+            }
+            
+            #salesImagePreviewContainer h3 {
+                font-size: 1rem !important;
+            }
+            
+            #salesImagePreviewContainer p {
+                font-size: 0.9rem !important;
+            }
+            
+            /* Vape images very small screens */
+            .vape-image {
+                width: 140px !important;
+                height: 140px !important;
+            }
+            
+            /* Recent sales very small screens */
+            .recent-sale-item img {
+                width: 60px !important;
+                height: 60px !important;
+            }
+            
+            /* Size selection very small screens */
+            label:has(input[type="radio"]) {
+                padding: 8px 10px !important;
+            }
+            
+            label:has(input[type="radio"]) span {
+                font-size: 0.75rem !important;
+            }
+        }
+        
+        /* Touch-freundliche Elemente */
+        @media (hover: none) and (pointer: coarse) {
+            .tab-btn,
+            .submit-btn-large,
+            .action-btn,
+            .update-btn {
+                min-height: 44px; /* iOS Touch-Target Minimum */
+            }
+            
+            .stat-card:hover {
+                transform: none; /* Deaktiviere Hover-Effekte auf Touch */
+            }
+            
+            .tab-btn:hover {
+                transform: none;
+            }
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Inventory Item Styles */
+        .inventory-item {
+            background: linear-gradient(145deg, #3d3d3d, #2e2e2e);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inventory-info h4 {
+            color: #00ff88;
+            margin: 0 0 5px 0;
+        }
+
+        .inventory-info p {
+            color: #b3b3b3;
+            margin: 2px 0;
+        }
+
+        .stock-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stock-input {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #333;
+            border-radius: 6px;
+            background: #1a1a1a;
+            color: #fff;
+            text-align: center;
+        }
+
+        .update-btn {
+            padding: 8px 15px;
+            background: #2196f3;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .update-btn:hover {
+            background: #1976d2;
+        }
+
+        /* Sales History Table */
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .sales-table th,
+        .sales-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .sales-table th {
+            background: #333;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .sales-table tr:hover {
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .alert.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            color: #4caf50;
+        }
+
+        .alert.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #f44336;
+        }
+
+        /* Image Upload & Preview Styles */
+        .image-upload-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .image-upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .vape-image {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            padding: 15px;
+            border: 2px solid #333;
+            margin-right: 20px;
+            animation: imageFloat 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .vape-image:hover {
+            transform: scale(1.1) rotate(2deg);
+            border-color: #00ff88;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        @keyframes imageFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes imageZoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .vape-image-animated {
+            animation: imageZoomIn 0.5s ease-out, imageFloat 3s ease-in-out infinite 0.5s;
+        }
+
+        .inventory-item-with-image {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #2d2d2d, #1e1e1e);
+            margin: 5% auto;
+            padding: 40px;
+            border: 2px solid #00ff88;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.3);
+        }
+
+        .modal-header {
+            color: #00ff88;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .close {
+            color: #999;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #00ff88;
+        }
+
+        .image-preview-container {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .image-preview-box {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #333;
+        }
+
+        .image-preview-box h4 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .preview-canvas {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            background: repeating-conic-gradient(#2a2a2a 0% 25%, #1a1a1a 0% 50%) 50% / 20px 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-canvas:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.2);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+            }
+        }
+
+        .preview-canvas.loaded {
+            animation: pulseGlow 2s ease-in-out;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+        }
+
+        .modal-btn-secondary {
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            color: #fff;
+        }
+
+        .modal-btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: #fff;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .file-input-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .input-method-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .input-method-tab {
+            padding: 12px 25px;
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 10px;
+            color: #b3b3b3;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .input-method-tab:hover {
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .input-method-tab.active {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            border-color: #00ff88;
+        }
+
+        .input-method-content {
+            display: none;
+        }
+
+        .input-method-content.active {
+            display: block;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 15px;
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .url-input::placeholder {
+            color: #666;
+        }
+
+        /* Checkbox styling */
+        input[type="checkbox"] {
+            accent-color: #00ff88;
+        }
+
+        label:has(input[type="checkbox"]:checked) {
+            border-color: #00ff88 !important;
+            background: rgba(0, 255, 136, 0.1) !important;
+            color: #00ff88 !important;
+        }
+
+        label:has(input[type="radio"]:checked) {
+            border-color: #00ff88 !important;
+            background: rgba(0, 255, 136, 0.1) !important;
+            color: #00ff88 !important;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .modal-content {
+                margin: 2% auto;
+                width: 95%;
+                padding: 20px;
+            }
+
+            .inventory-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stock-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Vape Sales Manager Pro</h1>
+        <p class="subtitle">Adam & Dani • Verkaufsmanagement</p>
+        <p class="status">✅ System bereit für Verkäufe!</p>
+    </div>
+
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="openTab(event, 'dashboard')">📊 Dashboard</button>
+            <button class="tab-btn" onclick="openTab(event, 'sales')">💰 Verkäufe</button>
+            <button class="tab-btn" onclick="openTab(event, 'inventory')">🏪 Lager</button>
+            <button class="tab-btn" onclick="openTab(event, 'orders')">📦 Bestellungen</button>
+            <button class="tab-btn" onclick="openTab(event, 'history')">📋 Alle Verkäufe</button>
+            <button class="tab-btn" onclick="openTab(event, 'settings')">⚙️ Einstellungen</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2>📊 Dashboard</h2>
+            
+            <!-- Live Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSales">-</div>
+                    <div class="stat-label">Verkäufe gesamt</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRevenue">€ -</div>
+                    <div class="stat-label">Gesamtumsatz</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProfit">€ -</div>
+                    <div class="stat-label">Gesamtgewinn</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-number" id="inventoryCount">-</div>
+                    <div class="stat-label">Artikel im Lager</div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <h3>🎯 Zielumsatz Progress</h3>
+                <div class="progress-info" id="progressInfo">€0 von €375 (0%)</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h3>📋 Letzte Aktivitäten</h3>
+                <div id="recentSalesList">
+                    <!-- Wird dynamisch gefüllt -->
+                </div>
+            </div>
+
+            <!-- Sales Chart -->
+            <div class="chart-card" style="margin-top: 30px;">
+                <h3>📈 Verkäufe – Tagesübersicht</h3>
+                <div class="chart-wrapper">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verkäufe Tab -->
+        <div id="sales" class="tab-content">
+            <h2>💰 Neuer Verkauf</h2>
+            
+            <div class="form-container">
+                <form id="salesForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="seller">👤 Verkäufer:</label>
+                            <select id="seller" required>
+                                <option value="">-- Wer verkauft? --</option>
+                                <option value="Adam">👨 Adam</option>
+                                <option value="Dani">👨🏿 Dani</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vapeType">🚬 Vape-Sorte:</label>
+                            <select id="vapeType" required onchange="updateQuantityLimit()">
+                                <!-- Wird dynamisch mit Lagerbeständen gefüllt -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantity">📦 Anzahl:</label>
+                            <input type="number" id="quantity" value="1" min="1" max="1" required>
+                            <small id="stockInfo" style="color: #b3b3b3;"></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="price">💰 Preis pro Stück (€):</label>
+                            <input type="number" id="price" value="15.00" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="discount">💸 Rabatt (€):</label>
+                            <input type="number" id="discount" value="0.00" step="0.01" min="0">
+                        </div>
+                    </div>
+                    
+                    <!-- Image Preview Container - wird dynamisch gefüllt -->
+                    <div id="salesImagePreviewContainer"></div>
+                    
+                    <button type="submit" class="submit-btn-large">✓ Verkauf hinzufügen</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Lager Tab -->
+        <div id="inventory" class="tab-content">
+            <h2>🏪 Lagerbestand verwalten</h2>
+            <div id="inventoryList">
+                <!-- Wird dynamisch gefüllt -->
+            </div>
+        </div>
+
+        <!-- Bestellungen Tab -->
+        <div id="orders" class="tab-content">
+            <h2>📦 Bestellungen</h2>
+            <div class="orders-container">
+                <p>Bestellungsverwaltung - In Entwicklung</p>
+            </div>
+        </div>
+
+        <!-- Verkaufshistorie Tab -->
+        <div id="history" class="tab-content">
+            <h2>📋 Alle Verkäufe</h2>
+            <div id="salesHistoryList">
+                <!-- Wird dynamisch gefüllt -->
+            </div>
+        </div>
+
+        <!-- Einstellungen Tab -->
+        <div id="settings" class="tab-content">
+            <h2>⚙️ Einstellungen</h2>
+            <div class="settings-container">
+                <p>Einstellungen - In Entwicklung</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Upload Modal -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeImageModal()">&times;</span>
+            <h2 class="modal-header">📸 Produktbild hinzufügen</h2>
+            
+            <!-- Input Method Tabs -->
+            <div class="input-method-tabs">
+                <div class="input-method-tab active" onclick="switchInputMethod('upload')">
+                    📁 Datei hochladen
+                </div>
+                <div class="input-method-tab" onclick="switchInputMethod('url')">
+                    🔗 URL-Link
+                </div>
+            </div>
+
+            <!-- Upload Method -->
+            <div id="uploadMethod" class="input-method-content active">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="imageUpload" accept="image/*" onchange="handleImageUpload(event)">
+                        <label for="imageUpload" class="file-input-label">
+                            📁 Bild auswählen
+                        </label>
+                    </div>
+                    <p style="color: #b3b3b3; margin-top: 10px;" id="fileName">Kein Bild ausgewählt</p>
+                </div>
+            </div>
+
+            <!-- URL Method -->
+            <div id="urlMethod" class="input-method-content">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <input type="text" 
+                           id="imageUrl" 
+                           class="url-input" 
+                           placeholder="🔗 Bild-URL einfügen (z.B. https://beispiel.de/bild.jpg)"
+                           onpaste="handleUrlInput()">
+                    <button class="modal-btn modal-btn-secondary" onclick="loadImageFromUrl()" style="max-width: 300px; margin: 0 auto;">
+                        📥 Bild laden
+                    </button>
+                </div>
+            </div>
+
+            <div class="image-preview-container">
+                <div class="image-preview-box">
+                    <h4>🖼️ Original</h4>
+                    <canvas id="originalCanvas" class="preview-canvas"></canvas>
+                </div>
+                <div class="image-preview-box">
+                    <h4>✨ Ohne Hintergrund</h4>
+                    <canvas id="processedCanvas" class="preview-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Background Removal Options -->
+            <div style="background: linear-gradient(145deg, #3d3d3d, #2e2e2e); border-radius: 12px; padding: 20px; margin: 20px 0;">
+                <h4 style="color: #00ff88; margin-bottom: 15px; text-align: center;">🎨 Bild-Einstellungen</h4>
+                
+                <!-- Image Size Selection -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; color: #00ff88; font-weight: bold; margin-bottom: 10px; text-align: center;">
+                        📏 Bildgröße auswählen:
+                    </label>
+                    <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: #b3b3b3; cursor: pointer; padding: 10px 15px; background: #1a1a1a; border-radius: 8px; border: 2px solid #333; transition: all 0.3s ease;">
+                            <input type="radio" name="imageSize" value="small" onchange="handleSizeChange()" style="width: 18px; height: 18px; cursor: pointer; accent-color: #00ff88;">
+                            <span style="font-weight: bold;">Klein (400px)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #b3b3b3; cursor: pointer; padding: 10px 15px; background: #1a1a1a; border-radius: 8px; border: 2px solid #333; transition: all 0.3s ease;">
+                            <input type="radio" name="imageSize" value="medium" checked onchange="handleSizeChange()" style="width: 18px; height: 18px; cursor: pointer; accent-color: #00ff88;">
+                            <span style="font-weight: bold;">Mittel (800px)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #b3b3b3; cursor: pointer; padding: 10px 15px; background: #1a1a1a; border-radius: 8px; border: 2px solid #333; transition: all 0.3s ease;">
+                            <input type="radio" name="imageSize" value="large" onchange="handleSizeChange()" style="width: 18px; height: 18px; cursor: pointer; accent-color: #00ff88;">
+                            <span style="font-weight: bold;">Groß (1200px)</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #b3b3b3; cursor: pointer; padding: 10px 15px; background: #1a1a1a; border-radius: 8px; border: 2px solid #333; transition: all 0.3s ease;">
+                            <input type="radio" name="imageSize" value="original" onchange="handleSizeChange()" style="width: 18px; height: 18px; cursor: pointer; accent-color: #00ff88;">
+                            <span style="font-weight: bold;">Original</span>
+                        </label>
+                    </div>
+                    <div id="sizeChangeInfo" style="text-align: center; margin-top: 10px; color: #00ff88; font-size: 0.9rem; display: none;">
+                        ✓ Größe geändert! Klicken Sie "Hintergrund entfernen" erneut für neue Größe.
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                    <button class="modal-btn modal-btn-secondary" onclick="removeBackgroundAdvanced()" style="min-width: auto; flex: none;">
+                        🎨 Hintergrund entfernen
+                    </button>
+                    
+                    <label style="display: flex; align-items: center; gap: 10px; color: #b3b3b3; cursor: pointer; padding: 10px 20px; background: #1a1a1a; border-radius: 8px; border: 2px solid #333; transition: all 0.3s ease;">
+                        <input type="checkbox" id="saveWithoutBg" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span style="font-weight: bold;">Ohne Hintergrund speichern</span>
+                    </label>
+                    
+                    <div style="color: #666; font-size: 0.9rem; text-align: center; width: 100%; margin-top: 5px;">
+                        💡 Tipp: Größere Bilder = Bessere Qualität, aber größere Dateigröße
+                    </div>
+                </div>
+                
+                <!-- Status Info -->
+                <div id="imageStatusInfo" style="text-align: center; padding: 10px; background: #1a1a1a; border-radius: 8px; color: #b3b3b3; font-size: 0.9rem;">
+                    📋 Status: Kein Bild geladen
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-primary" onclick="saveProductImage()">
+                    💾 Bild speichern
+                </button>
+                <button class="modal-btn modal-btn-danger" onclick="closeImageModal()">
+                    ❌ Abbrechen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>💼 Vape Sales Manager • Verkäufe & Lagerbestand • Adam & Dani</p>
+    </div>
+
+    <script>
+        let salesData = null;
+        let currentTab = 'dashboard';
+        let eventSource = null;
+        let salesChart = null;
+        
+        // Image Upload Variables
+        let currentVapeForImage = null;
+        let currentImage = null;
+        let processedImageData = null;
+        const vapeImages = JSON.parse(localStorage.getItem('vapeImages') || '{}');
+
+        // Tab Navigation
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            
+            // Show selected tab content and mark button as active
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            currentTab = tabName;
+            
+            // Load specific content based on tab
+            switch(tabName) {
+                case 'sales':
+                    populateVapeOptions();
+                    break;
+                case 'inventory':
+                    loadInventoryList();
+                    break;
+                case 'history':
+                    loadSalesHistory();
+                    break;
+                case 'dashboard':
+                    loadRecentActivity();
+                    break;
+            }
+        }
+
+        // Load live data
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/data');
+                const data = await response.json();
+                salesData = data;
+                
+                // Update dashboard statistics
+                document.getElementById('totalSales').textContent = data.total_vapes_sold || 0;
+                document.getElementById('totalRevenue').textContent = '€ ' + (data.total_revenue || 0).toFixed(2);
+                document.getElementById('totalProfit').textContent = '€ ' + (data.total_profit || 0).toFixed(2);
+                document.getElementById('inventoryCount').textContent = (data.inventory ? data.inventory.length : 0);
+                
+                // Update progress bar
+                updateProgressBar();
+                
+                // Update current tab content if needed
+                if (currentTab === 'sales') {
+                    populateVapeOptions();
+                } else if (currentTab === 'dashboard') {
+                    loadRecentActivity();
+                }
+                // Immer Chart aktualisieren
+                renderSalesChart();
+                
+            } catch (error) {
+                console.error('Fehler beim Laden der Statistiken:', error);
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            if (!salesData) return;
+            
+            const target = salesData.target_revenue || 375;
+            const current = salesData.total_revenue || 0;
+            const percentage = (current / target) * 100;
+            
+            document.getElementById('progressInfo').textContent = 
+                `€${current.toFixed(2)} von €${target.toFixed(2)} (${Math.min(percentage, 100).toFixed(1)}%)`;
+            
+            document.getElementById('progressBar').style.width = Math.min(percentage, 100) + '%';
+        }
+
+        // Load recent activity for dashboard
+        function loadRecentActivity() {
+            if (!salesData || !salesData.sales) return;
+            
+            const recentList = document.getElementById('recentSalesList');
+            const recentSales = salesData.sales.slice(-5).reverse(); // Last 5 sales
+            
+            if (recentSales.length === 0) {
+                recentList.innerHTML = '<p style="text-align: center; color: #666;">Noch keine Verkäufe vorhanden.</p>';
+                return;
+            }
+            
+            let html = '';
+            recentSales.forEach(sale => {
+                const hasImage = vapeImages[sale.vape_type];
+                
+                let imageHTML = '';
+                if (hasImage) {
+                    imageHTML = `
+                        <img src="${hasImage}" 
+                             class="vape-image-animated" 
+                             alt="${sale.vape_type}"
+                             style="width: 90px; height: 90px; object-fit: contain; border-radius: 12px; border: 3px solid #00ff88; padding: 8px; background: linear-gradient(145deg, #1a1a1a, #2a2a2a); margin-right: 15px; box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);">
+                    `;
+                }
+                
+                html += `
+                    <div class="recent-sale-item" style="display: flex; align-items: center;">
+                        ${imageHTML}
+                        <div class="recent-sale-info" style="flex: 1;">
+                            <strong>${sale.seller}</strong> verkaufte ${sale.quantity}x ${sale.vape_type}
+                            <br>
+                            <small style="color: #b3b3b3;">${sale.date}</small>
+                        </div>
+                        <div class="recent-sale-amount">
+                            €${sale.revenue.toFixed(2)}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            recentList.innerHTML = html;
+        }
+
+        // Build/Update sales chart (per day)
+        function renderSalesChart() {
+            try {
+                if (!salesData || !salesData.sales) return;
+                const ctx = document.getElementById('salesChart');
+                if (!ctx) return;
+
+                // Aggregate per day
+                const perDay = new Map();
+                for (const s of salesData.sales) {
+                    // s.date Format: DD.MM.YYYY HH:MM:SS → Key: DD.MM.YYYY
+                    const day = (s.date || '').split(' ')[0];
+                    if (!perDay.has(day)) {
+                        perDay.set(day, { count: 0, revenue: 0 });
+                    }
+                    const entry = perDay.get(day);
+                    entry.count += Number(s.quantity || 0);
+                    entry.revenue += Number(s.revenue || 0);
+                }
+
+                // Sort by date ascending
+                const entries = Array.from(perDay.entries()).sort((a, b) => {
+                    const [da] = a; const [db] = b;
+                    const pa = da.split('.').reverse().join('-');
+                    const pb = db.split('.').reverse().join('-');
+                    return new Date(pa) - new Date(pb);
+                });
+
+                // Nur die letzten 14 Tage anzeigen (falls mehr vorhanden)
+                const lastEntries = entries.slice(-14);
+
+                const labels = lastEntries.map(e => e[0]);
+                const counts = lastEntries.map(e => e[1].count);
+                const revenues = lastEntries.map(e => Number(e[1].revenue.toFixed(2)));
+
+                // Schöne Gradienten
+                const gradientBar = ctx.getContext('2d').createLinearGradient(0, 0, 0, 200);
+                gradientBar.addColorStop(0, 'rgba(0,255,136,0.6)');
+                gradientBar.addColorStop(1, 'rgba(0,255,136,0.12)');
+
+                const gradientLine = ctx.getContext('2d').createLinearGradient(0, 0, 0, 200);
+                gradientLine.addColorStop(0, 'rgba(0,204,106,0.6)');
+                gradientLine.addColorStop(1, 'rgba(0,204,106,0.05)');
+
+                const data = {
+                    labels,
+                    datasets: [
+                        {
+                            type: 'bar',
+                            label: 'Verkaufte Stück pro Tag',
+                            data: counts,
+                            backgroundColor: gradientBar,
+                            borderColor: 'rgba(0,255,136,0.9)',
+                            borderWidth: 1,
+                            yAxisID: 'y',
+                            borderRadius: 8,
+                            barPercentage: 0.55,
+                            categoryPercentage: 0.7,
+                            hoverBackgroundColor: 'rgba(0,255,136,0.75)'
+                        },
+                        {
+                            type: 'line',
+                            label: 'Umsatz pro Tag (€)',
+                            data: revenues,
+                            borderColor: '#00cc6a',
+                            backgroundColor: gradientLine,
+                            yAxisID: 'y1',
+                            tension: 0.25,
+                            pointBackgroundColor: '#00ff88',
+                            pointBorderColor: '#00331f',
+                            pointRadius: 3.5,
+                            pointHoverRadius: 5
+                        }
+                    ]
+                };
+
+                const options = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            position: 'left',
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            ticks: { color: '#b3b3b3' }
+                        },
+                        y1: {
+                            beginAtZero: true,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#b3b3b3', callback: (v) => '€ ' + v }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.06)' },
+                            ticks: { color: '#b3b3b3' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'center',
+                            labels: { color: '#e0e0e0', usePointStyle: true, boxWidth: 10 }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(20,20,20,0.9)',
+                            borderColor: '#00ff88',
+                            borderWidth: 1,
+                            titleColor: '#00ff88',
+                            bodyColor: '#e0e0e0',
+                            padding: 10,
+                            displayColors: true,
+                            callbacks: {
+                                label: (ctx) => {
+                                    if (ctx.dataset.yAxisID === 'y1') return `${ctx.dataset.label}: €${Number(ctx.parsed.y).toFixed(2)}`;
+                                    return `${ctx.dataset.label}: ${ctx.parsed.y}`;
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 600,
+                        easing: 'easeOutQuart'
+                    }
+                };
+
+                if (salesChart) {
+                    salesChart.data = data;
+                    salesChart.options = options;
+                    salesChart.update();
+                } else {
+                    salesChart = new Chart(ctx, { type: 'bar', data, options });
+                }
+            } catch (e) {
+                console.warn('Chart Rendering Fehler:', e);
+            }
+        }
+
+        // Show alert message
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert ${type}`;
+            alertDiv.textContent = message;
+            
+            // Insert at top of container
+            const container = document.querySelector('.container');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Sales Form Functions (updated for tab system)
+
+        function populateVapeOptions() {
+            if (!salesData || !salesData.inventory) return;
+            
+            const vapeSelect = document.getElementById('vapeType');
+            vapeSelect.innerHTML = '<option value="">-- Vape-Sorte auswählen --</option>';
+            
+            // Sortiere nach Lagerbestand (verfügbare zuerst)
+            const sortedInventory = [...salesData.inventory].sort((a, b) => {
+                if (a.stock === 0 && b.stock > 0) return 1;
+                if (a.stock > 0 && b.stock === 0) return -1;
+                return b.stock - a.stock;
+            });
+            
+            sortedInventory.forEach(vape => {
+                const option = document.createElement('option');
+                option.value = vape.name;
+                
+                // Add image indicator if available
+                const imageIndicator = vapeImages[vape.name] ? '📷 ' : '';
+                
+                if (vape.stock === 0) {
+                    option.textContent = `❌ ${imageIndicator}${vape.name} - AUSVERKAUFT`;
+                    option.disabled = true;
+                    option.style.color = '#f44336';
+                } else if (vape.stock <= 2) {
+                    option.textContent = `⚠️ ${imageIndicator}${vape.name} - ${vape.stock} übrig (NIEDRIG)`;
+                    option.style.color = '#ff9800';
+                } else {
+                    option.textContent = `✅ ${imageIndicator}${vape.name} - ${vape.stock} auf Lager`;
+                    option.style.color = '#4caf50';
+                }
+                
+                vapeSelect.appendChild(option);
+            });
+            
+            // Show image preview below select if available
+            displayVapeImagePreview();
+        }
+        
+        // Display vape image preview in sales form
+        function displayVapeImagePreview() {
+            const vapeSelect = document.getElementById('vapeType');
+            const selectedVape = vapeSelect.value;
+            const container = document.getElementById('salesImagePreviewContainer');
+            
+            if (!container) return;
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            if (selectedVape && vapeImages[selectedVape]) {
+                container.innerHTML = `
+                    <div style="background: linear-gradient(145deg, #2d2d2d, #1e1e1e); border-radius: 15px; padding: 30px; margin: 30px 0; text-align: center; border: 2px solid #00ff88; box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);">
+                        <h3 style="color: #00ff88; margin-bottom: 20px; font-size: 1.5rem;">📸 Ausgewähltes Produkt</h3>
+                        <div style="display: inline-block; position: relative;">
+                            <img src="${vapeImages[selectedVape]}" 
+                                 class="vape-image-animated" 
+                                 alt="${selectedVape}"
+                                 style="width: 350px; height: 350px; object-fit: contain; border-radius: 15px; border: 3px solid #00ff88; padding: 20px; background: linear-gradient(145deg, #1a1a1a, #2a2a2a); box-shadow: 0 15px 40px rgba(0, 255, 136, 0.3);">
+                            <div style="position: absolute; top: -10px; right: -10px; background: linear-gradient(135deg, #00ff88, #00cc6a); color: #000; padding: 8px 15px; border-radius: 20px; font-weight: bold; box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);">
+                                ✓ Verfügbar
+                            </div>
+                        </div>
+                        <p style="color: #b3b3b3; margin-top: 15px; font-size: 1.2rem; font-weight: bold;">${selectedVape}</p>
+                    </div>
+                `;
+            } else if (selectedVape) {
+                container.innerHTML = `
+                    <div style="background: linear-gradient(145deg, #3d3d3d, #2e2e2e); border-radius: 15px; padding: 20px; margin: 20px 0; text-align: center; border: 2px solid #666;">
+                        <p style="color: #999; font-size: 1rem;">📷 Kein Bild für "${selectedVape}" verfügbar</p>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">Tipp: Fügen Sie im Lager-Tab ein Produktbild hinzu!</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Update quantity limit based on selected vape stock
+        function updateQuantityLimit() {
+            const vapeSelect = document.getElementById('vapeType');
+            const quantityInput = document.getElementById('quantity');
+            const stockInfo = document.getElementById('stockInfo');
+            
+            if (!salesData || !vapeSelect.value) {
+                quantityInput.max = 1;
+                quantityInput.value = 1;
+                stockInfo.textContent = '';
+                document.getElementById('price').value = '15.00';
+                displayVapeImagePreview(); // Update image preview
+                return;
+            }
+            
+            const selectedVape = salesData.inventory.find(vape => vape.name === vapeSelect.value);
+            
+            if (selectedVape) {
+                quantityInput.max = selectedVape.stock;
+                
+                // Reset quantity if it exceeds available stock
+                if (parseInt(quantityInput.value) > selectedVape.stock) {
+                    quantityInput.value = selectedVape.stock;
+                }
+                
+                // Update stock info text
+                if (selectedVape.stock === 0) {
+                    stockInfo.textContent = `❌ AUSVERKAUFT!`;
+                    stockInfo.style.color = '#f44336';
+                    quantityInput.value = 0;
+                    quantityInput.disabled = true;
+                } else if (selectedVape.stock <= 2) {
+                    stockInfo.textContent = `⚠️ Nur noch ${selectedVape.stock} auf Lager!`;
+                    stockInfo.style.color = '#ff9800';
+                    quantityInput.disabled = false;
+                } else {
+                    stockInfo.textContent = `${selectedVape.stock} auf Lager verfügbar`;
+                    stockInfo.style.color = '#4caf50';
+                    quantityInput.disabled = false;
+                }
+                
+                // Update price to default selling price
+                document.getElementById('price').value = selectedVape.selling_price.toFixed(2);
+            }
+            
+            // Update image preview
+            displayVapeImagePreview();
+        }
+
+        // Handle sales form submission
+        document.getElementById('salesForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                seller: document.getElementById('seller').value,
+                vape_type: document.getElementById('vapeType').value,
+                quantity: parseInt(document.getElementById('quantity').value),
+                price: parseFloat(document.getElementById('price').value),
+                discount: parseFloat(document.getElementById('discount').value) || 0
+            };
+
+            try {
+                const response = await fetch('/api/add_sale_web', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert(`🎉 Verkauf erfolgreich für ${result.sale.seller}! 
+                             📦 ${result.sale.quantity}x ${result.sale.vape_type} 
+                             💰 Umsatz: €${result.sale.revenue.toFixed(2)} 
+                             📈 Gewinn: €${result.sale.profit.toFixed(2)}`);
+                    closeSalesForm();
+                    loadStats(); // Refresh stats
+                } else {
+                    showAlert(`❌ Verkauf fehlgeschlagen: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showAlert(`❌ Netzwerkfehler: ${error.message}`, 'error');
+            }
+        });
+
+        // Inventory Manager Functions (updated for tab system)
+
+        async function loadInventoryList() {
+            if (!salesData || !salesData.inventory) {
+                await loadStats();
+            }
+
+            const inventoryList = document.getElementById('inventoryList');
+            inventoryList.innerHTML = '';
+
+            salesData.inventory.forEach(vape => {
+                const stockColor = vape.stock === 0 ? '#f44336' : vape.stock <= 2 ? '#ff9800' : '#4caf50';
+                const hasImage = vapeImages[vape.name];
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'inventory-item';
+                
+                let imageHTML = '';
+                if (hasImage) {
+                    imageHTML = `
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                            <img src="${hasImage}" class="vape-image vape-image-animated" alt="${vape.name}">
+                            <button class="image-upload-btn" onclick="openImageModal('${vape.name}')" style="padding: 8px 15px; font-size: 0.8rem;">
+                                🔄 Bild ändern
+                            </button>
+                            <button class="update-btn" onclick="deleteProductImage('${vape.name}')" style="background: #f44336; padding: 8px 15px; font-size: 0.8rem;">
+                                🗑️ Löschen
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    imageHTML = `
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                            <div class="vape-image" style="display: flex; align-items: center; justify-content: center; color: #666; font-size: 3rem; animation: none;">
+                                📷
+                            </div>
+                            <button class="image-upload-btn" onclick="openImageModal('${vape.name}')">
+                                📸 Bild hinzufügen
+                            </button>
+                        </div>
+                    `;
+                }
+                
+                itemDiv.innerHTML = `
+                    ${imageHTML}
+                    <div class="inventory-info" style="flex: 1;">
+                        <h4>${vape.name}</h4>
+                        <p>Einkaufspreis: €${vape.cost_per_vape.toFixed(2)}</p>
+                        <p>Verkaufspreis: €${vape.selling_price.toFixed(2)}</p>
+                        <p>Gewinn pro Stück: €${(vape.selling_price - vape.cost_per_vape).toFixed(2)}</p>
+                        <p style="color: ${stockColor}; font-weight: bold;">
+                            Lagerbestand: ${vape.stock} ${vape.stock === 0 ? '⚠️ AUSVERKAUFT' : vape.stock <= 2 ? '⚠️ NIEDRIG' : '✅'}
+                        </p>
+                    </div>
+                    <div class="stock-controls">
+                        <input type="number" class="stock-input" value="${vape.stock}" min="0" id="stock-${vape.id}">
+                        <button class="update-btn" onclick="updateStock('${vape.name}', '${vape.id}')">
+                            📝 Aktualisieren
+                        </button>
+                    </div>
+                `;
+                inventoryList.appendChild(itemDiv);
+            });
+        }
+
+        async function updateStock(vapeName, vapeId) {
+            const newStock = parseInt(document.getElementById(`stock-${vapeId}`).value);
+            
+            try {
+                const response = await fetch('/api/update_stock', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        vape_name: vapeName,
+                        new_stock: newStock
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert(`✅ ${result.message}`);
+                    loadStats(); // Refresh stats
+                    loadInventoryList(); // Refresh inventory display
+                } else {
+                    showAlert(`❌ Fehler: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showAlert(`❌ Netzwerkfehler: ${error.message}`, 'error');
+            }
+        }
+
+        // Sales History Functions (updated for tab system)
+
+        function loadSalesHistory() {
+            if (!salesData || !salesData.sales) return;
+
+            const salesHistoryList = document.getElementById('salesHistoryList');
+            
+            if (salesData.sales.length === 0) {
+                salesHistoryList.innerHTML = '<p>Noch keine Verkäufe vorhanden.</p>';
+                return;
+            }
+
+            let tableHTML = `
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>📸 Bild</th>
+                            <th>📅 Datum</th>
+                            <th>👤 Verkäufer</th>
+                            <th>🚬 Vape-Sorte</th>
+                            <th>📦 Anzahl</th>
+                            <th>💰 Preis</th>
+                            <th>💸 Rabatt</th>
+                            <th>💵 Umsatz</th>
+                            <th>📈 Gewinn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            // Sort by date (newest first)
+            const sortedSales = [...salesData.sales].sort((a, b) => 
+                new Date(b.date.split('.').reverse().join('-')) - new Date(a.date.split('.').reverse().join('-'))
+            );
+
+            sortedSales.forEach(sale => {
+                const hasImage = vapeImages[sale.vape_type];
+                
+                let imageCell = '<td style="text-align: center; color: #666;">📷</td>';
+                if (hasImage) {
+                    imageCell = `
+                        <td style="text-align: center; padding: 10px;">
+                            <img src="${hasImage}" 
+                                 alt="${sale.vape_type}"
+                                 class="vape-image-animated"
+                                 style="width: 70px; height: 70px; object-fit: contain; border-radius: 10px; border: 2px solid #00ff88; padding: 5px; background: linear-gradient(145deg, #1a1a1a, #2a2a2a); box-shadow: 0 3px 10px rgba(0, 255, 136, 0.2);">
+                        </td>
+                    `;
+                }
+                
+                tableHTML += `
+                    <tr>
+                        ${imageCell}
+                        <td>${sale.date}</td>
+                        <td>${sale.seller}</td>
+                        <td>${sale.vape_type}</td>
+                        <td>${sale.quantity}</td>
+                        <td>€${sale.price.toFixed(2)}</td>
+                        <td>€${(sale.discount || 0).toFixed(2)}</td>
+                        <td style="color: #4caf50; font-weight: bold;">€${sale.revenue.toFixed(2)}</td>
+                        <td style="color: #00ff88; font-weight: bold;">€${sale.profit.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += '</tbody></table>';
+            salesHistoryList.innerHTML = tableHTML;
+        }
+
+        // Initialize on page load
+
+        // Load stats on page load
+        loadStats();
+        
+        // SSE: Live-Updates vom Server
+        function setupLiveUpdates() {
+            try {
+                if (eventSource) {
+                    eventSource.close();
+                }
+                eventSource = new EventSource('/events');
+                eventSource.onmessage = async (evt) => {
+                    try {
+                        const payload = evt.data ? JSON.parse(evt.data) : null;
+                        // Immer Stats nachladen
+                        await loadStats();
+                        renderSalesChart();
+                        // Tab-spezifische Aktualisierung
+                        if (currentTab === 'inventory') {
+                            loadInventoryList();
+                        } else if (currentTab === 'history') {
+                            loadSalesHistory();
+                        } else if (currentTab === 'dashboard') {
+                            loadRecentActivity();
+                        }
+                    } catch (e) {
+                        console.error('SSE Handling Fehler:', e);
+                    }
+                };
+                eventSource.onerror = (e) => {
+                    console.warn('SSE-Verbindung unterbrochen, versuche neu zu verbinden...', e);
+                    // Browser versucht automatisch zu reconnecten
+                };
+            } catch (e) {
+                console.warn('SSE nicht verfügbar, fallback auf Intervall-Refresh.', e);
+                setInterval(loadStats, 30000);
+            }
+        }
+
+        // Fallback: trotzdem ein Intervall als Backup (seltener)
+        setInterval(loadStats, 60000);
+
+        // Einfaches Formular-Reset nach erfolgreichem Verkauf
+        function closeSalesForm() {
+            const form = document.getElementById('salesForm');
+            if (form) {
+                form.reset();
+                // Standardwerte wiederherstellen
+                document.getElementById('quantity').value = 1;
+                document.getElementById('price').value = '15.00';
+                document.getElementById('discount').value = '0.00';
+                document.getElementById('stockInfo').textContent = '';
+                
+                // Clear image preview
+                const container = document.getElementById('salesImagePreviewContainer');
+                if (container) container.innerHTML = '';
+            }
+        }
+
+        // Starte Live-Updates
+        setupLiveUpdates();
+
+        // Nach erstem Laden Chart rendern
+        (async () => {
+            await loadStats();
+            renderSalesChart();
+        })();
+
+        // ========== IMAGE UPLOAD & PROCESSING FUNCTIONS ==========
+
+        // Open image modal for specific vape
+        function openImageModal(vapeName) {
+            currentVapeForImage = vapeName;
+            document.getElementById('imageModal').style.display = 'block';
+            document.getElementById('fileName').textContent = 'Kein Bild ausgewählt';
+            document.getElementById('imageUrl').value = '';
+            document.getElementById('saveWithoutBg').checked = false;
+            
+            // Reset to upload method
+            switchInputMethod('upload');
+            
+            // Reset canvases
+            const originalCanvas = document.getElementById('originalCanvas');
+            const processedCanvas = document.getElementById('processedCanvas');
+            const origCtx = originalCanvas.getContext('2d');
+            const procCtx = processedCanvas.getContext('2d');
+            origCtx.clearRect(0, 0, originalCanvas.width, originalCanvas.height);
+            procCtx.clearRect(0, 0, processedCanvas.width, processedCanvas.height);
+            
+            currentImage = null;
+            processedImageData = null;
+            
+            // Update status
+            updateImageStatus();
+            
+            // Hide size change info
+            const sizeInfo = document.getElementById('sizeChangeInfo');
+            if (sizeInfo) sizeInfo.style.display = 'none';
+        }
+
+        // Switch between upload and URL input methods
+        function switchInputMethod(method) {
+            const uploadMethod = document.getElementById('uploadMethod');
+            const urlMethod = document.getElementById('urlMethod');
+            const tabs = document.querySelectorAll('.input-method-tab');
+            
+            if (method === 'upload') {
+                uploadMethod.classList.add('active');
+                urlMethod.classList.remove('active');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                uploadMethod.classList.remove('active');
+                urlMethod.classList.add('active');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        // Close image modal
+        function closeImageModal() {
+            document.getElementById('imageModal').style.display = 'none';
+            currentVapeForImage = null;
+            currentImage = null;
+            processedImageData = null;
+        }
+
+        // Handle image upload
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            document.getElementById('fileName').textContent = file.name;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    currentImage = img;
+                    processedImageData = null; // Reset processed image
+                    displayImageOnCanvas(img, 'originalCanvas');
+                    // Automatically show in processed canvas too
+                    displayImageOnCanvas(img, 'processedCanvas');
+                    showAlert('✅ Bild erfolgreich geladen!', 'success');
+                    
+                    // Hide size change info
+                    const sizeInfo = document.getElementById('sizeChangeInfo');
+                    if (sizeInfo) sizeInfo.style.display = 'none';
+                    
+                    // Update status
+                    updateImageStatus();
+                };
+                img.onerror = function() {
+                    showAlert('❌ Fehler beim Laden des Bildes!', 'error');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Handle URL input paste
+        function handleUrlInput() {
+            setTimeout(() => {
+                const url = document.getElementById('imageUrl').value.trim();
+                if (url) {
+                    loadImageFromUrl();
+                }
+            }, 100);
+        }
+
+        // Load image from URL
+        function loadImageFromUrl() {
+            const url = document.getElementById('imageUrl').value.trim();
+            
+            if (!url) {
+                showAlert('❌ Bitte geben Sie eine Bild-URL ein!', 'error');
+                return;
+            }
+            
+            // Validate URL format
+            try {
+                new URL(url);
+            } catch (e) {
+                showAlert('❌ Ungültige URL! Bitte überprüfen Sie die Adresse.', 'error');
+                return;
+            }
+            
+            showAlert('📥 Lade Bild von URL...');
+            
+            const img = new Image();
+            img.crossOrigin = 'anonymous'; // Try to avoid CORS issues
+            
+            img.onload = function() {
+                currentImage = img;
+                processedImageData = null; // Reset processed image
+                displayImageOnCanvas(img, 'originalCanvas');
+                displayImageOnCanvas(img, 'processedCanvas');
+                showAlert('✅ Bild erfolgreich von URL geladen!', 'success');
+                
+                // Hide size change info
+                const sizeInfo = document.getElementById('sizeChangeInfo');
+                if (sizeInfo) sizeInfo.style.display = 'none';
+                
+                // Update status
+                updateImageStatus();
+            };
+            
+            img.onerror = function() {
+                showAlert('❌ Fehler beim Laden des Bildes! Überprüfen Sie die URL oder CORS-Einstellungen.', 'error');
+            };
+            
+            img.src = url;
+        }
+        
+        // Handle size change
+        function handleSizeChange() {
+            const selectedSize = getSelectedImageSize();
+            const sizeInfo = document.getElementById('sizeChangeInfo');
+            
+            if (currentImage) {
+                // Show info that size changed
+                if (sizeInfo) {
+                    sizeInfo.style.display = 'block';
+                }
+                
+                // Reset processed image since size changed
+                processedImageData = null;
+                
+                // If background was already removed, inform user to click again
+                showAlert(`📏 Größe auf ${selectedSize.toUpperCase()} geändert! Klicken Sie "Hintergrund entfernen" erneut für neue Größe.`, 'success');
+                
+                // Update status
+                updateImageStatus();
+            } else {
+                if (sizeInfo) {
+                    sizeInfo.style.display = 'none';
+                }
+            }
+        }
+        
+        // Update image status info
+        function updateImageStatus() {
+            const statusDiv = document.getElementById('imageStatusInfo');
+            if (!statusDiv) return;
+            
+            if (!currentImage) {
+                statusDiv.innerHTML = '📋 Status: Kein Bild geladen';
+                statusDiv.style.color = '#b3b3b3';
+            } else if (processedImageData) {
+                const size = getSelectedImageSize();
+                statusDiv.innerHTML = `✅ Status: Bild geladen & Hintergrund entfernt (${size.toUpperCase()})`;
+                statusDiv.style.color = '#00ff88';
+            } else {
+                const size = getSelectedImageSize();
+                statusDiv.innerHTML = `✓ Status: Bild geladen (${size.toUpperCase()}) - Bereit zur Bearbeitung`;
+                statusDiv.style.color = '#4caf50';
+            }
+        }
+
+        // Display image on canvas with consistent sizing (for preview only)
+        function displayImageOnCanvas(img, canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Set preview size (display only)
+            const maxSize = 400;
+            let displayWidth = img.width;
+            let displayHeight = img.height;
+            
+            // Scale to fit preview
+            if (displayWidth > displayHeight) {
+                if (displayWidth > maxSize) {
+                    displayHeight = (displayHeight * maxSize) / displayWidth;
+                    displayWidth = maxSize;
+                }
+            } else {
+                if (displayHeight > maxSize) {
+                    displayWidth = (displayWidth * maxSize) / displayHeight;
+                    displayHeight = maxSize;
+                }
+            }
+            
+            canvas.width = displayWidth;
+            canvas.height = displayHeight;
+            
+            // Use high-quality rendering settings
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            
+            ctx.clearRect(0, 0, displayWidth, displayHeight);
+            ctx.drawImage(img, 0, 0, displayWidth, displayHeight);
+            
+            // Add animation class
+            canvas.classList.add('loaded');
+            setTimeout(() => canvas.classList.remove('loaded'), 2000);
+        }
+        
+        // Get selected image size
+        function getSelectedImageSize() {
+            const radios = document.getElementsByName('imageSize');
+            for (const radio of radios) {
+                if (radio.checked) {
+                    return radio.value;
+                }
+            }
+            return 'medium'; // Default
+        }
+        
+        // Get max size based on selection
+        function getMaxSizeFromSelection() {
+            const size = getSelectedImageSize();
+            switch (size) {
+                case 'small': return 400;
+                case 'medium': return 800;
+                case 'large': return 1200;
+                case 'original': return null; // No limit
+                default: return 800;
+            }
+        }
+        
+        // Resize image to target size while maintaining aspect ratio and quality
+        function resizeImageHighQuality(img, maxSize) {
+            if (!maxSize || (img.width <= maxSize && img.height <= maxSize)) {
+                // Return original size if no resize needed
+                return { width: img.width, height: img.height };
+            }
+            
+            let width = img.width;
+            let height = img.height;
+            
+            // Calculate new dimensions
+            if (width > height) {
+                if (width > maxSize) {
+                    height = (height * maxSize) / width;
+                    width = maxSize;
+                }
+            } else {
+                if (height > maxSize) {
+                    width = (width * maxSize) / height;
+                    height = maxSize;
+                }
+            }
+            
+            return { width: Math.round(width), height: Math.round(height) };
+        }
+
+        // Advanced background removal - inspired by backgroundremover principles
+        function removeBackgroundAdvanced() {
+            if (!currentImage) {
+                showAlert('❌ Bitte zuerst ein Bild hochladen!', 'error');
+                return;
+            }
+            
+            const selectedSize = getSelectedImageSize();
+            showAlert(`🎨 Fortgeschrittene Hintergrundentfernung läuft (${selectedSize})... Dies kann einen Moment dauern.`);
+            
+            // Hide size change info after processing
+            const sizeInfo = document.getElementById('sizeChangeInfo');
+            if (sizeInfo) sizeInfo.style.display = 'none';
+            
+            setTimeout(() => {
+                // Create a high-quality canvas for processing
+                const processCanvas = document.createElement('canvas');
+                const ctx = processCanvas.getContext('2d');
+                
+                // Get target size
+                const maxSize = getMaxSizeFromSelection();
+                const dimensions = resizeImageHighQuality(currentImage, maxSize);
+                
+                processCanvas.width = dimensions.width;
+                processCanvas.height = dimensions.height;
+                
+                // Enable high-quality rendering
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                
+                // Draw image at full quality
+                ctx.drawImage(currentImage, 0, 0, dimensions.width, dimensions.height);
+                
+                // Get image data
+                const imageData = ctx.getImageData(0, 0, dimensions.width, dimensions.height);
+                const data = imageData.data;
+                const width = dimensions.width;
+                const height = dimensions.height;
+                
+                // Step 1: Sample background from edges (more samples for better accuracy)
+                const edgeSamples = [];
+                const sampleSize = 10; // Sample every 10 pixels along edges
+                
+                // Top edge
+                for (let x = 0; x < width; x += sampleSize) {
+                    const idx = x * 4;
+                    edgeSamples.push({ r: data[idx], g: data[idx + 1], b: data[idx + 2] });
+                }
+                
+                // Bottom edge
+                for (let x = 0; x < width; x += sampleSize) {
+                    const idx = ((height - 1) * width + x) * 4;
+                    edgeSamples.push({ r: data[idx], g: data[idx + 1], b: data[idx + 2] });
+                }
+                
+                // Left edge
+                for (let y = 0; y < height; y += sampleSize) {
+                    const idx = y * width * 4;
+                    edgeSamples.push({ r: data[idx], g: data[idx + 1], b: data[idx + 2] });
+                }
+                
+                // Right edge
+                for (let y = 0; y < height; y += sampleSize) {
+                    const idx = (y * width + width - 1) * 4;
+                    edgeSamples.push({ r: data[idx], g: data[idx + 1], b: data[idx + 2] });
+                }
+                
+                // Step 2: Calculate median background color (more robust than average)
+                const bgColor = calculateMedianColor(edgeSamples);
+                
+                // Step 3: Multi-pass background removal with edge detection
+                const alphaMap = new Uint8ClampedArray(width * height);
+                
+                // First pass: Initial classification
+                const threshold = 50; // Increased threshold for better foreground detection
+                
+                for (let y = 0; y < height; y++) {
+                    for (let x = 0; x < width; x++) {
+                        const idx = (y * width + x) * 4;
+                        const r = data[idx];
+                        const g = data[idx + 1];
+                        const b = data[idx + 2];
+                        
+                        // Calculate color difference using weighted Euclidean distance
+                        const colorDiff = Math.sqrt(
+                            Math.pow((r - bgColor.r) * 0.3, 2) +
+                            Math.pow((g - bgColor.g) * 0.59, 2) +
+                            Math.pow((b - bgColor.b) * 0.11, 2)
+                        );
+                        
+                        // Calculate brightness
+                        const brightness = (r * 0.3 + g * 0.59 + b * 0.11);
+                        const bgBrightness = (bgColor.r * 0.3 + bgColor.g * 0.59 + bgColor.b * 0.11);
+                        const brightnessDiff = Math.abs(brightness - bgBrightness);
+                        
+                        // Combine color and brightness differences
+                        const totalDiff = colorDiff + (brightnessDiff * 0.5);
+                        
+                        if (totalDiff < threshold) {
+                            alphaMap[y * width + x] = 0; // Background
+                        } else {
+                            alphaMap[y * width + x] = 255; // Foreground
+                        }
+                    }
+                }
+                
+                // Step 4: Edge refinement with gradient detection
+                const refinedAlphaMap = new Uint8ClampedArray(alphaMap);
+                
+                for (let y = 1; y < height - 1; y++) {
+                    for (let x = 1; x < width - 1; x++) {
+                        const idx = y * width + x;
+                        
+                        // Check if this is an edge pixel
+                        const neighbors = [
+                            alphaMap[(y - 1) * width + x], // top
+                            alphaMap[(y + 1) * width + x], // bottom
+                            alphaMap[y * width + (x - 1)], // left
+                            alphaMap[y * width + (x + 1)]  // right
+                        ];
+                        
+                        const sum = neighbors.reduce((a, b) => a + b, 0);
+                        const avg = sum / 4;
+                        
+                        // Smooth edges with feathering
+                        if (alphaMap[idx] > 0 && avg < 200) {
+                            // Edge pixel - apply anti-aliasing
+                            refinedAlphaMap[idx] = Math.floor(avg);
+                        }
+                    }
+                }
+                
+                // Step 5: Apply refined alpha map to image
+                for (let i = 0; i < width * height; i++) {
+                    data[i * 4 + 3] = refinedAlphaMap[i];
+                }
+                
+                // Put processed image data back to processing canvas
+                ctx.putImageData(imageData, 0, 0);
+                
+                // Save as high-quality PNG (1.0 = maximum quality)
+                processedImageData = processCanvas.toDataURL('image/png', 1.0);
+                
+                // Now display on preview canvas
+                const previewCanvas = document.getElementById('processedCanvas');
+                const previewCtx = previewCanvas.getContext('2d');
+                
+                // Create image from processed data for preview
+                const processedImg = new Image();
+                processedImg.onload = function() {
+                    displayImageOnCanvas(processedImg, 'processedCanvas');
+                    showAlert('✅ Hintergrund erfolgreich entfernt! Qualität: ' + selectedSize.toUpperCase(), 'success');
+                    
+                    // Update status
+                    updateImageStatus();
+                };
+                processedImg.src = processedImageData;
+                
+            }, 100);
+        }
+        
+        // Helper function to calculate median color
+        function calculateMedianColor(samples) {
+            const rValues = samples.map(s => s.r).sort((a, b) => a - b);
+            const gValues = samples.map(s => s.g).sort((a, b) => a - b);
+            const bValues = samples.map(s => s.b).sort((a, b) => a - b);
+            
+            const mid = Math.floor(samples.length / 2);
+            
+            return {
+                r: rValues[mid],
+                g: gValues[mid],
+                b: bValues[mid]
+            };
+        }
+
+        // Save product image
+        function saveProductImage() {
+            if (!currentVapeForImage) {
+                showAlert('❌ Fehler: Kein Produkt ausgewählt!', 'error');
+                return;
+            }
+            
+            if (!currentImage) {
+                showAlert('❌ Bitte zuerst ein Bild hochladen!', 'error');
+                return;
+            }
+            
+            // Check if user wants to save without background
+            const saveWithoutBg = document.getElementById('saveWithoutBg').checked;
+            const selectedSize = getSelectedImageSize();
+            
+            let imageToSave;
+            
+            if (saveWithoutBg && processedImageData) {
+                // Save processed image (without background) - already in high quality
+                imageToSave = processedImageData;
+                showAlert(`✅ Bild für ${currentVapeForImage} OHNE Hintergrund gespeichert! (${selectedSize.toUpperCase()})`, 'success');
+            } else if (saveWithoutBg && !processedImageData) {
+                // User wants without background but hasn't processed it yet
+                showAlert('⚠️ Bitte zuerst "Hintergrund entfernen" klicken!', 'error');
+                return;
+            } else {
+                // Save original image with selected size
+                const maxSize = getMaxSizeFromSelection();
+                const dimensions = resizeImageHighQuality(currentImage, maxSize);
+                
+                // Create high-quality canvas for saving
+                const saveCanvas = document.createElement('canvas');
+                const ctx = saveCanvas.getContext('2d');
+                
+                saveCanvas.width = dimensions.width;
+                saveCanvas.height = dimensions.height;
+                
+                // Enable high-quality rendering
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                
+                ctx.drawImage(currentImage, 0, 0, dimensions.width, dimensions.height);
+                
+                // Save as high-quality PNG
+                imageToSave = saveCanvas.toDataURL('image/png', 1.0);
+                showAlert(`✅ Bild für ${currentVapeForImage} MIT Hintergrund gespeichert! (${selectedSize.toUpperCase()})`, 'success');
+            }
+            
+            // Save to localStorage
+            vapeImages[currentVapeForImage] = imageToSave;
+            localStorage.setItem('vapeImages', JSON.stringify(vapeImages));
+            
+            closeImageModal();
+            
+            // Refresh inventory display
+            if (currentTab === 'inventory') {
+                loadInventoryList();
+            }
+        }
+
+        // Delete product image
+        function deleteProductImage(vapeName) {
+            if (confirm(`Möchten Sie das Bild für ${vapeName} wirklich löschen?`)) {
+                delete vapeImages[vapeName];
+                localStorage.setItem('vapeImages', JSON.stringify(vapeImages));
+                showAlert(`🗑️ Bild für ${vapeName} wurde gelöscht.`, 'success');
+                loadInventoryList();
+            }
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeImageModal();
+            }
+        }
+        
+        // Handle ESC key to close modal
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('imageModal');
+                if (modal.style.display === 'block') {
+                    closeImageModal();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
